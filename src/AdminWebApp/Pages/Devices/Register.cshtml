@@ -1,0 +1,75 @@
+@page
+@model AdminWebApp.Pages.Devices.RegisterModel
+@{
+    ViewData["Title"] = "Register device";
+}
+
+<h1 class="h3 mb-3">Register device</h1>
+
+@if (Model.ErrorMessage is not null)
+{
+    <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+}
+
+<form method="post" class="col-lg-8">
+    <fieldset class="mb-4">
+        <legend class="h5">Device</legend>
+        <div class="mb-3">
+            <label class="form-label" asp-for="Form.SerialNumber"></label>
+            <input class="form-control" asp-for="Form.SerialNumber" placeholder="SN-PUMP-5001" />
+            <span class="text-danger small" asp-validation-for="Form.SerialNumber"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" asp-for="Form.DeviceType"></label>
+            <input class="form-control" asp-for="Form.DeviceType" placeholder="InfusionPump" />
+            <span class="text-danger small" asp-validation-for="Form.DeviceType"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" asp-for="Form.Manufacturer"></label>
+            <input class="form-control" asp-for="Form.Manufacturer" placeholder="MedTech" />
+            <span class="text-danger small" asp-validation-for="Form.Manufacturer"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" asp-for="Form.HospitalId"></label>
+            <input class="form-control" asp-for="Form.HospitalId" placeholder="HOSP-001" />
+            <span class="text-danger small" asp-validation-for="Form.HospitalId"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" asp-for="Form.Department"></label>
+            <input class="form-control" asp-for="Form.Department" placeholder="ICU-1" />
+            <span class="text-danger small" asp-validation-for="Form.Department"></span>
+        </div>
+    </fieldset>
+
+    <fieldset class="mb-4">
+        <legend class="h5">Manufacturer certificate (IDevID)</legend>
+        <p class="text-muted small">Public details from the manufacturer, e.g. registration.json. Never enter a private key.</p>
+        <div class="mb-3">
+            <label class="form-label" asp-for="Form.CertificateThumbprint"></label>
+            <input class="form-control" asp-for="Form.CertificateThumbprint" placeholder="64 hexadecimal characters" />
+            <span class="text-danger small" asp-validation-for="Form.CertificateThumbprint"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" asp-for="Form.CertificateSerialNumber"></label>
+            <input class="form-control" asp-for="Form.CertificateSerialNumber" placeholder="3D35176171BB0329..." />
+            <span class="text-danger small" asp-validation-for="Form.CertificateSerialNumber"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" asp-for="Form.Issuer"></label>
+            <input class="form-control" asp-for="Form.Issuer" placeholder="CN=MedTech Manufacturer Root CA" />
+            <span class="text-danger small" asp-validation-for="Form.Issuer"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" asp-for="Form.Subject"></label>
+            <input class="form-control" asp-for="Form.Subject" placeholder="CN=SN-PUMP-5001" />
+            <span class="text-danger small" asp-validation-for="Form.Subject"></span>
+        </div>
+    </fieldset>
+
+    <button type="submit" class="btn btn-primary">Register</button>
+    <a class="btn btn-link" asp-page="Index">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

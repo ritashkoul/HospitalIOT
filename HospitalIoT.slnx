@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AdminWebApp/AdminWebApp.csproj" />
+    <Project Path="src/DeviceApi/DeviceApi.csproj" />
+    <Project Path="src/TelemetryWorker/TelemetryWorker.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/DevSetup/DevSetup.csproj" />
+    <Project Path="tools/PumpSimulator/PumpSimulator.csproj" />
+  </Folder>
+</Solution>

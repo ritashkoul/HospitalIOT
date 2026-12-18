@@ -1,0 +1,5 @@
+@model string
+@{
+    var style = Model == "Provisioned" ? "text-bg-success" : "text-bg-warning";
+}
+<span class="badge @style">@Model</span>

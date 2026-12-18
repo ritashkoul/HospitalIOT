@@ -1,0 +1,17 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+@if (Model.DeviceApiUnavailable)
+{
+    <h1 class="h3">The Device API is not available</h1>
+    <p>The admin app could not reach the Device API. Check that it is running, then try again.</p>
+}
+else
+{
+    <h1 class="h3">Something went wrong</h1>
+    <p>An unexpected error occurred. It has been logged.</p>
+}
+<a class="btn btn-outline-secondary" asp-page="/Devices/Index">Back to devices</a>

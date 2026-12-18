@@ -1,0 +1,60 @@
+@page "{deviceId}"
+@model AdminWebApp.Pages.Devices.DetailsModel
+@{
+    ViewData["Title"] = Model.Device.DeviceId;
+}
+
+<a asp-page="Index">&larr; All devices</a>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-success mt-3" role="status">@message</div>
+}
+
+<h1 class="h3 mt-3">@Model.Device.DeviceId <partial name="_StatusBadge" model="Model.Device.Status" /></h1>
+
+<dl class="row mt-3">
+    <dt class="col-sm-3">Serial number</dt><dd class="col-sm-9">@Model.Device.SerialNumber</dd>
+    <dt class="col-sm-3">Type</dt><dd class="col-sm-9">@Model.Device.DeviceType</dd>
+    <dt class="col-sm-3">Manufacturer</dt><dd class="col-sm-9">@Model.Device.Manufacturer</dd>
+    <dt class="col-sm-3">Hospital</dt><dd class="col-sm-9">@Model.Device.HospitalId</dd>
+    <dt class="col-sm-3">Department</dt><dd class="col-sm-9">@Model.Device.Department</dd>
+    <dt class="col-sm-3">Registered</dt><dd class="col-sm-9">@Model.Device.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss 'UTC'")</dd>
+</dl>
+
+<h2 class="h5 mt-4">Certificates</h2>
+<table class="table table-sm align-middle">
+    <caption>Metadata only. Private keys are never stored.</caption>
+    <thead>
+        <tr>
+            <th scope="col">Type</th>
+            <th scope="col">Subject</th>
+            <th scope="col">Issuer</th>
+            <th scope="col">Thumbprint (SHA-256)</th>
+            <th scope="col">Valid</th>
+            <th scope="col">Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var certificate in Model.Certificates)
+        {
+            <tr>
+                <td>@certificate.CertificateType</td>
+                <td>@certificate.Subject</td>
+                <td>@certificate.Issuer</td>
+                <td><code class="text-break">@certificate.Thumbprint</code></td>
+                <td>
+                    @if (certificate.ValidFrom is null)
+                    {
+                        <span class="text-muted">Not verified yet (checked at provisioning)</span>
+                    }
+                    else
+                    {
+                        @($"{certificate.ValidFrom:yyyy-MM-dd} to {certificate.ValidTo:yyyy-MM-dd}")
+                    }
+                </td>
+                <td>@certificate.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>

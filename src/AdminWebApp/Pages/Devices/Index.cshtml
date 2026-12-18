@@ -1,0 +1,94 @@
+@page
+@model AdminWebApp.Pages.Devices.IndexModel
+@{
+    ViewData["Title"] = "Devices";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Devices</h1>
+    <a class="btn btn-primary" asp-page="Register">Register device</a>
+</div>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-success" role="status">@message</div>
+}
+
+<form method="get" class="row g-2 align-items-end mb-3" aria-label="Filter devices">
+    <div class="col-sm-3">
+        <label class="form-label" asp-for="HospitalId">Hospital</label>
+        <input class="form-control" asp-for="HospitalId" placeholder="HOSP-001" />
+    </div>
+    <div class="col-sm-3">
+        <label class="form-label" asp-for="Department">Department</label>
+        <input class="form-control" asp-for="Department" placeholder="ICU-1" />
+    </div>
+    <div class="col-sm-3">
+        <label class="form-label" asp-for="Status">Status</label>
+        <select class="form-select" asp-for="Status">
+            <option value="">Any</option>
+            @foreach (var status in IndexModel.Statuses)
+            {
+                <option value="@status">@status</option>
+            }
+        </select>
+    </div>
+    <div class="col-sm-3">
+        <button type="submit" class="btn btn-outline-secondary">Filter</button>
+        <a class="btn btn-link" asp-page="Index">Clear</a>
+    </div>
+</form>
+
+<table class="table table-hover align-middle">
+    <caption>@Model.Devices.TotalCount device(s) found</caption>
+    <thead>
+        <tr>
+            <th scope="col">Device id</th>
+            <th scope="col">Serial number</th>
+            <th scope="col">Type</th>
+            <th scope="col">Manufacturer</th>
+            <th scope="col">Department</th>
+            <th scope="col">Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var device in Model.Devices.Items)
+        {
+            <tr>
+                <td><a asp-page="Details" asp-route-deviceId="@device.DeviceId">@device.DeviceId</a></td>
+                <td>@device.SerialNumber</td>
+                <td>@device.DeviceType</td>
+                <td>@device.Manufacturer</td>
+                <td>@device.Department</td>
+                <td><partial name="_StatusBadge" model="device.Status" /></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.Devices.TotalPages > 1)
+{
+    <nav aria-label="Device pages">
+        <ul class="pagination">
+            <li class="page-item @(Model.CurrentPage <= 1 ? "disabled" : "")">
+                <a class="page-link" asp-page="Index" asp-all-route-data="@ToRoute(Model.CurrentPage - 1)">Previous</a>
+            </li>
+            <li class="page-item disabled">
+                <span class="page-link">Page @Model.CurrentPage of @Model.Devices.TotalPages</span>
+            </li>
+            <li class="page-item @(Model.CurrentPage >= Model.Devices.TotalPages ? "disabled" : "")">
+                <a class="page-link" asp-page="Index" asp-all-route-data="@ToRoute(Model.CurrentPage + 1)">Next</a>
+            </li>
+        </ul>
+    </nav>
+}
+
+@functions {
+    private Dictionary<string, string> ToRoute(int page) => new()
+    {
+        ["HospitalId"] = Model.HospitalId ?? string.Empty,
+        ["Department"] = Model.Department ?? string.Empty,
+        ["Status"] = Model.Status ?? string.Empty,
+        ["page"] = page.ToString()
+    };
+}

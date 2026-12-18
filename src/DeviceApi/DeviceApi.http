@@ -1,0 +1,44 @@
+# Stands in for the Hospital Admin Web App. Run each request in Visual Studio or VS Code (REST Client).
+# Change serialNumber, certificateThumbprint and certificateSerialNumber to register another pump.
+@DeviceApi = https://localhost:7001
+
+### 1. Register a pump -> 201 Created, Location: /api/devices/DEVICE-xxxx
+# @name register
+POST {{DeviceApi}}/api/devices
+Content-Type: application/json
+
+{
+  "serialNumber": "SN-PUMP-3001",
+  "deviceType": "InfusionPump",
+  "manufacturer": "MedTech",
+  "hospitalId": "HOSP-001",
+  "department": "ICU-1",
+  "manufacturerIdentity": {
+    "certificateThumbprint": "E1B2C3D4E5F60718293A4B5C6D7E8F90A1B2C3D4E5F60718293A4B5C6D7E8F90",
+    "certificateSerialNumber": "3001",
+    "issuer": "CN=Manufacturer-CA",
+    "subject": "CN=SN-PUMP-3001"
+  }
+}
+
+### 2. Read it back -> 200 OK
+GET {{DeviceApi}}/api/devices/{{register.response.body.$.deviceId}}
+
+### 3. Unknown device -> 404
+GET {{DeviceApi}}/api/devices/DEVICE-9999
+
+### 4. Badly formed id -> 400
+GET {{DeviceApi}}/api/devices/not-a-device
+
+### 5. Run request 1 again -> 409 Conflict (duplicate serial number for this manufacturer)
+
+### 6. List devices (Endpoint 3): filters are optional and case-insensitive
+GET {{DeviceApi}}/api/devices?hospitalId=HOSP-001&status=PendingProvisioning&page=1&pageSize=20
+
+### 7. Invalid list query -> 400 (unknown status, page 0, pageSize over 100)
+GET {{DeviceApi}}/api/devices?status=Broken&page=0&pageSize=500
+
+### 8. Certificates of a device (Endpoint 4)
+GET {{DeviceApi}}/api/devices/{{register.response.body.$.deviceId}}/certificates
+
+# Interactive documentation: open https://localhost:7001/swagger in a browser.
